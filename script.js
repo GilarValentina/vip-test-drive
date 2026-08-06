@@ -49,11 +49,27 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
-  // Limpiar borrador al enviar
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    alert("¡Reserva enviada exitosamente!");
-    localStorage.clear();
-    form.reset();
+
+    const body = {};
+    fields.forEach(id => { body[id] = document.getElementById(id).value; });
+    body.latitud  = document.getElementById("latitud").value  || null;
+    body.longitud = document.getElementById("longitud").value || null;
+
+    try {
+      const res = await fetch("/reservas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) throw new Error();
+      alert("¡Reserva enviada exitosamente!");
+      localStorage.clear();
+      form.reset();
+    } catch {
+      alert("Error al enviar la reserva. Intenta nuevamente.");
+    }
   });
 });
