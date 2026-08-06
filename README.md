@@ -1,4 +1,4 @@
-# VIP Test Drive — Scuderia Booking
+# VIP Test Drive 
 
 Formulario de reserva de experiencias en pista para superdeportivos. Frontend responsivo conectado a una base de datos PostgreSQL en Neon mediante un servidor Node.js.
 
