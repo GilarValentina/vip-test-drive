@@ -17,7 +17,7 @@ vip-test-drive/
 ├── script.js         # Lógica del formulario, localStorage y geolocalización
 ├── server.js         # Servidor Express + conexión a Neon
 ├── package.json
-└── .env              # Variables de entorno (no se sube a Git)
+└── .env              # Variables de entorno, no lo intentes subir
 ```
 
 ## Instalación
