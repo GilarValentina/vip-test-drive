@@ -14,23 +14,29 @@ document.addEventListener("DOMContentLoaded", () => {
   bubble.className = "error-bubble";
   document.body.appendChild(bubble);
 
+  let bubbleTarget = null;
+
+  function positionBubble() {
+    if (!bubbleTarget) return;
+    const rect = bubbleTarget.getBoundingClientRect();
+    bubble.style.top  = (rect.bottom + 10) + "px";
+    const vw = window.innerWidth;
+    const bw = bubble.offsetWidth || 200;
+    bubble.style.left = Math.min(rect.left, vw - bw - 12) + "px";
+  }
+
+  window.addEventListener("scroll", positionBubble, { passive: true });
+
   function showBubble(el, msg) {
-    const rect = el.getBoundingClientRect();
+    bubbleTarget = el;
     bubble.textContent = msg;
     bubble.style.display = "block";
-    bubble.style.top  = (rect.bottom + 10) + "px";
-    bubble.style.left = rect.left + "px";
-    requestAnimationFrame(() => {
-      const bw = bubble.offsetWidth;
-      const vw = window.innerWidth;
-      if (rect.left + bw > vw - 12) {
-        bubble.style.left = Math.max(8, vw - bw - 12) + "px";
-      }
-    });
+    positionBubble();
   }
 
   function hideBubble() {
     bubble.style.display = "none";
+    bubbleTarget = null;
   }
 
   // Coordenadas fijas del Autódromo de Tocancipá
