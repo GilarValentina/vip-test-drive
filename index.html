@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Test Drive Experience | Scuderia Booking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1>Inscripción Test Drive VIP</h1>
+    <p>Siente el poder en pista antes de tu adquisición.</p>
+  </header>
+
+  <main class="container">
+    
+    <!-- Imagen Adaptable con <picture> -->
+    <figure class="hero-card">
+      <picture>
+        <!-- Desktop / Tablet (pantallas grandes) -->
+        <source media="(min-width: 768px)" srcset="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1024&q=80">
+        <!-- Mobile (320px / 375px) -->
+        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=400&q=80" alt="Superdeportivo en pista de prueba" width="100%" height="auto">
+      </picture>
+      <figcaption>Pista de Pruebas Oficial — Scuderia Performance</figcaption>
+    </figure>
+
+    <!-- Formulario Principal -->
+    <form id="testDriveForm" class="booking-form" action="#" method="POST" novalidate>
+      
+      <!-- Bloque 1: Datos Personales -->
+      <fieldset>
+        <legend>1. Datos del Conductor</legend>
+        
+        <div class="form-group">
+          <label for="nombre">Nombre Completo *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ayrton Senna" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo Electrónico *</label>
+          <input type="email" id="correo" name="correo" placeholder="ejemplo@deportivos.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono Movil *</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" inputmode="tel" required autocomplete="tel">
+        </div>
+      </fieldset>
+
+      <!-- Bloque 2: Selección de Vehículo y Cita -->
+      <fieldset>
+        <legend>2. Configuración de la Experiencia</legend>
+        
+        <div class="form-group">
+          <label for="modelo">Modelo a Probar *</label>
+          <select id="modelo" name="modelo" required>
+            <option value="" disabled selected>Seleccione un superdeportivo</option>
+            <option value="ferrari-296">Ferrari 296 GTB (V6 Hybrid - 830 HP)</option>
+            <option value="ferrari-sf90">Ferrari SF90 Stradale (V8 Hybrid - 1000 HP)</option>
+            <option value="amg-gt">Mercedes-AMG GT Coupé (V8 Biturbo)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha y Hora Preferida *</label>
+          <input type="datetime-local" id="fecha" name="fecha" required>
+        </div>
+
+        <!-- Geolocalización -->
+        <div class="form-group geolocation-box">
+          <label>Ubicación para Pista Cercana</label>
+          <button type="button" id="btnGeo" class="btn-secondary">
+            📍 Detectar mi ubicación actual
+          </button>
+          <p id="geoOutput" class="geo-status" aria-live="polite">Ubicación no detectada.</p>
+          <!-- Campos ocultos para enviar coordenadas a la DB -->
+          <input type="hidden" id="latitud" name="latitud">
+          <input type="hidden" id="longitud" name="longitud">
+        </div>
+      </fieldset>
+
+      <!-- Botón de Envío Táctil -->
+      <button type="submit" class="btn-primary">Confirmar Reserva de Pista</button>
+      
+    </form>
+
+    <!-- Bloque informativo exigido en la guía de trabajo -->
+    <aside class="info-banner">
+      <p><strong>Estado del sistema:</strong> Seleccione un vehículo y complete sus datos para verificar disponibilidad en tiempo real.</p>
+    </aside>
+
+    <!-- Caja Instructiva para Evaluación (Trabajo de Clase) -->
+    <section class="class-assignment-box">
+      <p><strong>Trabajo de clase:</strong> Cambie contenido y colores, agregue una imagen responsiva y pruebe los breakpoints de <strong>320px, 375px, 768px y 1024px</strong>.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
