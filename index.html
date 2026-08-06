@@ -3,99 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIP Test Drive Experience | Scuderia Booking</title>
+  <title>Experiencia VIP Test Drive | Scuderia Safety & Luxury</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+  <!-- Encabezado VIP con Logo de Alta Visibilidad -->
   <header class="main-header">
-    <h1>Inscripción Test Drive VIP</h1>
-    <p>Siente el poder en pista antes de tu adquisición.</p>
+    <div class="brand-logo">SCUDERIA VIP PERFORMANCE</div>
+    <h1>Experiencia VIP de Conducción Segura</h1>
+    <p>Su bienestar y seguridad son lo primero. Pruebe su vehículo con la máxima tranquilidad y asesoría profesional en pista.</p>
   </header>
 
   <main class="container">
-    
-    <!-- Imagen Adaptable con <picture> -->
+
+    <!-- Tarjeta Lateral con Foto Fija del Auto (Sticky al desplazar) -->
     <figure class="hero-card">
       <picture>
-        <!-- Desktop / Tablet (pantallas grandes) -->
-        <source media="(min-width: 768px)" srcset="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1024&q=80">
-        <!-- Mobile (320px / 375px) -->
-        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=400&q=80" alt="Superdeportivo en pista de prueba" width="100%" height="auto">
+        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="Superdeportivo de Pruebas Scuderia">
       </picture>
       <figcaption>Pista de Pruebas Oficial — Scuderia Performance</figcaption>
     </figure>
 
-    <!-- Formulario Principal -->
-    <form id="testDriveForm" class="booking-form" action="#" method="POST" novalidate>
+    <div class="main-content">
       
-      <!-- Bloque 1: Datos Personales -->
-      <fieldset>
-        <legend>1. Datos del Conductor</legend>
+      <!-- Sección de Pilotos Instructores -->
+      <section class="drivers-section">
+        <h2>Nuestros Pilotos Instructores VIP</h2>
+        <p class="section-desc">Especialistas en seguridad en alta velocidad y conducción de superdeportivos.</p>
         
-        <div class="form-group">
-          <label for="nombre">Nombre Completo *</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Ej. Ayrton Senna" required autocomplete="name">
-        </div>
+        <div class="drivers-grid">
+          
+          <!-- Piloto 1: Juan Pablo Montoya -->
+          <article class="driver-card">
+            <img class="driver-photo" src="montoya.jpg" alt="Juan Pablo Montoya">
+            <div class="driver-info">
+              <h3>Juan Pablo Montoya</h3>
+              <p class="role">Instructor Senior de Pista</p>
+              <p class="exp">Ex-piloto de F1 e IndyCar. Especialista en control dinámico y maniobras defensivas.</p>
+            </div>
+          </article>
 
-        <div class="form-group">
-          <label for="correo">Correo Electrónico *</label>
-          <input type="email" id="correo" name="correo" placeholder="ejemplo@deportivos.com" required autocomplete="email">
-        </div>
+          <!-- Piloto 2: Tatiana Calderón -->
+          <article class="driver-card">
+            <img class="driver-photo" src="tatiana.jpg" alt="Tatiana Calderón">
+            <div class="driver-info">
+              <h3>Tatiana Calderón</h3>
+              <p class="role">Especialista en Telemetría y Control</p>
+              <p class="exp">Piloto internacional de IndyCar y F2. Enfoque en ergonomía y seguridad integral.</p>
+            </div>
+          </article>
 
-        <div class="form-group">
-          <label for="telefono">Teléfono Movil *</label>
-          <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" inputmode="tel" required autocomplete="tel">
-        </div>
-      </fieldset>
+          <!-- Piloto 3: Óscar Andrés Tunjo -->
+          <article class="driver-card">
+            <img class="driver-photo" src="oscar.jpg" alt="Óscar Andrés Tunjo">
+            <div class="driver-info">
+              <h3>Óscar Andrés Tunjo</h3>
+              <p class="role">Instructor VIP de Gran Turismo</p>
+              <p class="exp">Campeón Special GT y ex-piloto de pruebas GP3. Experto en técnicas avanzadas de frenado.</p>
+            </div>
+          </article>
 
-      <!-- Bloque 2: Selección de Vehículo y Cita -->
-      <fieldset>
-        <legend>2. Configuración de la Experiencia</legend>
+        </div>
+      </section>
+
+      <!-- Formulario Principal -->
+      <form id="testDriveForm" class="booking-form" novalidate>
         
-        <div class="form-group">
-          <label for="modelo">Modelo a Probar *</label>
-          <select id="modelo" name="modelo" required>
-            <option value="" disabled selected>Seleccione un superdeportivo</option>
-            <option value="ferrari-296">Ferrari 296 GTB (V6 Hybrid - 830 HP)</option>
-            <option value="ferrari-sf90">Ferrari SF90 Stradale (V8 Hybrid - 1000 HP)</option>
-            <option value="amg-gt">Mercedes-AMG GT Coupé (V8 Biturbo)</option>
-            <option value="amg-one">Mercedes-AMG One (V6 Hybrid - 1000 HP)</option>
-          </select>
+        <!-- Animación de la Llanta en Movimiento -->
+        <div class="tire-animation-container">
+          <div class="rotating-tire" aria-hidden="true">🛞</div>
+          <span>Configurando prueba segura en tiempo real...</span>
         </div>
 
-        <div class="form-group">
-          <label for="fecha">Fecha y Hora Preferida *</label>
-          <input type="datetime-local" id="fecha" name="fecha" required>
-        </div>
+        <!-- Bloque 1: Datos Personales -->
+        <fieldset>
+          <legend>1. DATOS DEL CONDUCTOR</legend>
+          
+          <div class="form-group">
+            <label for="nombre">Nombre Completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ayrton Senna" required autocomplete="name">
+          </div>
 
-        <!-- Geolocalización -->
-        <div class="form-group geolocation-box">
-          <label>Ubicación para Pista Cercana</label>
-          <button type="button" id="btnGeo" class="btn-secondary">
-            📍 Detectar mi ubicación actual
-          </button>
-          <p id="geoOutput" class="geo-status" aria-live="polite">Ubicación no detectada.</p>
-          <!-- Campos ocultos para enviar coordenadas a la DB -->
-          <input type="hidden" id="latitud" name="latitud">
-          <input type="hidden" id="longitud" name="longitud">
-        </div>
-      </fieldset>
+          <div class="form-group">
+            <label for="correo">Correo Electrónico *</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@deportivos.com" required autocomplete="email">
+            <span class="error-message" id="emailError">El correo es obligatorio y debe incluir '@'.</span>
+          </div>
 
-      <!-- Botón de Envío Táctil -->
-      <button type="submit" class="btn-primary">Confirmar Reserva de Pista</button>
-      
-    </form>
+          <div class="form-group full-width">
+            <label for="telefono">Teléfono Móvil *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" inputmode="tel" required autocomplete="tel">
+          </div>
+        </fieldset>
 
-    <!-- Bloque informativo exigido en la guía de trabajo -->
-    <aside class="info-banner">
-      <p><strong>Estado del sistema:</strong> Seleccione un vehículo y complete sus datos para verificar disponibilidad en tiempo real.</p>
-    </aside>
+        <!-- Bloque 2: Configuración de la Experiencia -->
+        <fieldset>
+          <legend>2. CONFIGURACIÓN DE LA EXPERIENCIA</legend>
 
-    <!-- Caja Instructiva para Evaluación (Trabajo de Clase) -->
-    <section class="class-assignment-box">
-      <p><strong>Trabajo de clase:</strong> Cambie contenido y colores, agregue una imagen responsiva y pruebe los breakpoints de <strong>320px, 375px, 768px y 1024px</strong>.</p>
-    </section>
+          <!-- Modelos Exclusivos Mercedes y Ferrari -->
+          <div class="form-group">
+            <label for="modelo">Modelo a Probar *</label>
+            <select id="modelo" name="modelo" required>
+              <option value="" disabled selected>Seleccione un superdeportivo...</option>
+              <optgroup label="Ferrari">
+                <option value="ferrari-296-gtb">Ferrari 296 GTB (V6 Hybrid - 830 HP)</option>
+                <option value="ferrari-sf90-stradale">Ferrari SF90 Stradale (V8 Hybrid - 1000 HP)</option>
+                <option value="ferrari-f8-tributo">Ferrari F8 Tributo (V8 Biturbo - 720 HP)</option>
+                <option value="ferrari-roma-spider">Ferrari Roma Spider (V8 Biturbo - 620 HP)</option>
+              </optgroup>
+              <optgroup label="Mercedes-AMG">
+                <option value="amg-gt-coupe">Mercedes-AMG GT Coupé (V8 Biturbo - 585 HP)</option>
+                <option value="amg-c63-s">Mercedes-AMG C 63 S E Performance (680 HP)</option>
+                <option value="amg-sl63-roadster">Mercedes-AMG SL 63 Roadster (585 HP)</option>
+                <option value="amg-one">Mercedes-AMG ONE (Formula 1 Engine - 1063 HP)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Asignación de Piloto Instructor -->
+          <div class="form-group">
+            <label for="piloto">Instructor VIP Asignado *</label>
+            <select id="piloto" name="piloto" required>
+              <option value="" disabled selected>Seleccione un instructor...</option>
+              <option value="montoya">Juan Pablo Montoya — Control dinámico</option>
+              <option value="calderon">Tatiana Calderón — Ergonomía y telemetría</option>
+              <option value="tunjo">Óscar Andrés Tunjo — Frenado y trazado GT3</option>
+            </select>
+          </div>
+
+          <!-- Selección de Autódromo -->
+          <div class="form-group">
+            <label for="autodromo">Autódromo Autorizado *</label>
+            <select id="autodromo" name="autodromo" required>
+              <option value="tocancipa" selected>Autódromo de Tocancipá (Cundinamarca)</option>
+            </select>
+          </div>
+
+          <!-- Fecha restringida a hoy o fechas futuras -->
+          <div class="form-group">
+            <label for="fecha">Fecha y Hora Preferida *</label>
+            <input type="datetime-local" id="fecha" name="fecha" required>
+            <span class="error-message" id="dateError">No se pueden seleccionar fechas pasadas.</span>
+          </div>
+
+          <!-- Geolocalización con Ubicación Actual y Distancia -->
+          <div class="form-group full-width geo-container">
+            <label>Ubicación para Pista Cercana</label>
+            <button type="button" id="btnGeo" class="btn-touch btn-secondary">
+              📍 Detectar mi ubicación actual
+            </button>
+            <div id="geoOutput" class="geo-status" aria-live="polite">Ubicación no detectada.</div>
+            <input type="hidden" id="latitud" name="latitud">
+            <input type="hidden" id="longitud" name="longitud">
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-touch btn-primary">CONFIRMAR RESERVA DE PISTA</button>
+
+      </form>
+    </div>
 
   </main>
 

@@ -1,47 +1,114 @@
 require("dotenv").config();
 const express = require("express");
-const { Pool } = require("pg");
+const Database = require("better-sqlite3");
 
 const app = express();
-app.use(express.json());
-app.use(express.static(__dirname)); // sirve index.html, script.js, styles.css
+const puerto = process.env.PORT || 3000;
+const databasePath = process.env.DB_PATH || "reservas.db";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+// Crear o abrir la base de datos local
+const db = new Database(databasePath);
 
-// Crear tabla si no existe
-pool.query(`
+// Crear la tabla si todavía no existe
+db.prepare(`
   CREATE TABLE IF NOT EXISTS reservas (
-    id SERIAL PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     correo TEXT NOT NULL,
     telefono TEXT NOT NULL,
     modelo TEXT NOT NULL,
-    fecha TIMESTAMP NOT NULL,
-    latitud NUMERIC,
-    longitud NUMERIC,
-    creado_en TIMESTAMP DEFAULT NOW()
+    piloto TEXT NOT NULL,
+    autodromo TEXT NOT NULL,
+    fecha TEXT NOT NULL,
+    latitud REAL,
+    longitud REAL,
+    creado_en TEXT DEFAULT CURRENT_TIMESTAMP
   )
-`);
+`).run();
 
-app.post("/reservas", async (req, res) => {
-  const { nombre, correo, telefono, modelo, fecha, latitud, longitud } = req.body;
+app.use(express.json());
 
-  if (!nombre || !correo || !telefono || !modelo || !fecha) {
-    return res.status(400).json({ error: "Faltan campos obligatorios." });
+// Permite acceder a index.html, script.js y styles.css
+app.use(express.static(__dirname));
+
+// Recibir y guardar una reserva
+app.post("/reservas", (req, res) => {
+  const {
+    nombre,
+    correo,
+    telefono,
+    modelo,
+    piloto,
+    autodromo,
+    fecha,
+    latitud,
+    longitud
+  } = req.body;
+
+  if (
+    !nombre ||
+    !correo ||
+    !telefono ||
+    !modelo ||
+    !piloto ||
+    !autodromo ||
+    !fecha
+  ) {
+    return res.status(400).json({
+      error: "Faltan campos obligatorios."
+    });
   }
 
   try {
-    await pool.query(
-      `INSERT INTO reservas (nombre, correo, telefono, modelo, fecha, latitud, longitud)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [nombre, correo, telefono, modelo, fecha, latitud || null, longitud || null]
+    const insertar = db.prepare(`
+      INSERT INTO reservas (
+        nombre,
+        correo,
+        telefono,
+        modelo,
+        piloto,
+        autodromo,
+        fecha,
+        latitud,
+        longitud
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
+    const resultado = insertar.run(
+      nombre,
+      correo,
+      telefono,
+      modelo,
+      piloto,
+      autodromo,
+      fecha,
+      latitud || null,
+      longitud || null
     );
-    res.json({ ok: true });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Error al guardar la reserva." });
+
+    res.json({
+      ok: true,
+      id: resultado.lastInsertRowid
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      error: "Error al guardar la reserva."
+    });
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor en http://localhost:${PORT}`));
+// Consultar las reservas guardadas
+app.get("/reservas", (req, res) => {
+  const reservas = db
+    .prepare("SELECT * FROM reservas ORDER BY id DESC")
+    .all();
+
+  res.json(reservas);
+});
+
+app.listen(puerto, () => {
+  console.log(`Servidor en http://localhost:${puerto}`);
+});
