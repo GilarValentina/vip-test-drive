@@ -83,6 +83,9 @@
           <div class="form-group">
             <label for="nombre">Nombre Completo *</label>
             <input type="text" id="nombre" name="nombre" placeholder="Ej. Ayrton Senna" required autocomplete="name">
+            <span class="error-message" id="textError">El nombre es obligatorio.</span>
+            <span class="error-message" id="textLengthError">El nombre debe tener al menos 3 caracteres.</span>
+            <span class="error-message" id="textFormatError">El nombre solo puede contener letras y espacios.</span>
           </div>
 
           <div class="form-group">
@@ -94,6 +97,9 @@
           <div class="form-group full-width">
             <label for="telefono">Teléfono Móvil *</label>
             <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000" inputmode="tel" required autocomplete="tel">
+            <span class="error-message" id="phoneError">El teléfono es obligatorio y debe ser válido.</span>
+            <span class="error-message" id="phoneFormatError">Formato de teléfono inválido. Use +57 300 000 0000.</span>
+            <span class="error-message" id="phoneLengthError">El teléfono debe tener 10 dígitos.</span>
           </div>
         </fieldset>
 

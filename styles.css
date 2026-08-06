@@ -223,10 +223,40 @@ label {
 }
 
 .error-message {
+  display: none !important;
+}
+
+.error-bubble {
   display: none;
-  color: #ff7a7a;
+  position: fixed;
+  background: #c0392b;
+  color: #fff;
+  padding: 9px 15px;
+  border-radius: 10px;
   font-size: 0.85rem;
-  margin-top: 0.2rem;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  max-width: 300px;
+  width: max-content;
+  pointer-events: none;
+  line-height: 1.4;
+  animation: bubblePop 0.18s ease;
+}
+
+.error-bubble::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 18px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid #c0392b;
+}
+
+@keyframes bubblePop {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 input[type="text"],
